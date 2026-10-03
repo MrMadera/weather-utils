@@ -2,7 +2,7 @@ package weather;
 
 class WeatherUtils
 {
-    public function fetch()
+    public static function fetch()
     {
         trace('hi im featching weather data');
     }
