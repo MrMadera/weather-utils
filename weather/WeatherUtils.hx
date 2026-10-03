@@ -29,5 +29,10 @@ class WeatherUtils
             var jsonData = Json.parse(data);
             trace(jsonData);
         }
+        http.onError = function(error)
+        {
+            trace('Request error: $error');
+        }
+        http.request(false);
     }
 }
