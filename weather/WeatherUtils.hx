@@ -27,7 +27,15 @@ class WeatherUtils
         http.onData = function(data)
         {
             var jsonData = Json.parse(data);
-            trace(jsonData);
+            var requestMap:Map<String, Dynamic> = new Map<String, Dynamic>();
+            for(parameter in requestParameters)
+            {
+                switch(parameter)
+                {
+                    case TEMPERATURE: requestMap.set('temperature', jsonData.current.temperature);
+                }
+            }
+            trace(requestMap);
         }
         http.onError = function(error)
         {
