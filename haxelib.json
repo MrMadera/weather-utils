@@ -3,7 +3,7 @@
     "url" : "https://github.com/MrMadera/weather-utils",
     "license": "MIT",
     "tags": ["haxe", "flixel"],
-    "description": "Extended-Flixel is a custom library which extends some classes of the original flixel library, adding new propierties, features, etc.",
+    "description": "Access to a free weather API (no loggins nor API keys) to fetch weather data from anywhere",
     "version": "0.0.1",
     "releasenote": "First Release",
     "contributors": ["MrMadera"]
