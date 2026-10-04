@@ -12,6 +12,19 @@ enum WeatherParameters
     WIND_SPEED;
     VISIBILITY;
     CLOUD_COVER;
+    WEATHER_CODE;
+}
+
+enum CurrentWeather
+{
+    CLEAR;
+    PARTIAL_CLOUDY;
+    FOGGY;
+    SHOWERS;
+    RAINY;
+    SNOWY;
+    STORMY;
+    SUPER_STORMY;
 }
 
 class WeatherUtils
@@ -31,6 +44,7 @@ class WeatherUtils
                 case WIND_SPEED: urlParameters += 'wind_speed_10m';
                 case VISIBILITY: urlParameters += 'visibility';
                 case CLOUD_COVER: urlParameters += 'cloud_cover';
+                case WEATHER_CODE: urlParameters += 'weather_code';
             }
             if(num != requestParameters.length-1) urlParameters += ',';
         }
@@ -51,6 +65,7 @@ class WeatherUtils
                     case WIND_SPEED: requestMap.set('wind_speed', jsonData.current.wind_speed_10m);
                     case VISIBILITY: requestMap.set('visibility', jsonData.current.visibility);
                     case CLOUD_COVER: requestMap.set('cloud_cover', jsonData.current.cloud_cover);
+                    case WEATHER_CODE: requestMap.set('weather_code', jsonData.current.weather_code);
                 }
             }
             trace(requestMap);
@@ -61,6 +76,20 @@ class WeatherUtils
             trace('Request error: $error');
         }
         http.request(false);
+        return null;
+    }
+
+    public static function weatherCodeToString(code:Int):CurrentWeather
+    {
+        if(code == 0) return CLEAR;
+        if(code >= 1 && code <= 3) return PARTIAL_CLOUDY;
+        if(code >= 45 && code <= 48) return FOGGY;
+        if(code >= 51 && code <= 57) return SHOWERS;
+        if(code >= 61 && code <= 67) return RAINY;
+        if(code >= 71 && code <= 77) return SNOWY;
+        if(code >= 80 && code <= 82) return SHOWERS;
+        if(code == 95) return STORMY;
+        if(code >= 96 && code <= 99) return SUPER_STORMY;
         return null;
     }
 }
