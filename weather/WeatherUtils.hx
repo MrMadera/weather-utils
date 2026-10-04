@@ -48,6 +48,7 @@ class WeatherUtils
             }
             if(num != requestParameters.length-1) urlParameters += ',';
         }
+        urlParameters += '&timezone=auto';
         var requestUrl:String = apiUrl + urlParameters;
         var http = new Http(requestUrl);
         http.onData = function(data)
