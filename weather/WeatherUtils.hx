@@ -24,7 +24,7 @@ class WeatherUtils
         {
             switch(parameter)
             {
-                case TEMPERATURE: urlParameters += 'temperature';
+                case TEMPERATURE: urlParameters += 'temperature_2m';
                 case RAIN: urlParameters += 'rain';
                 case SNOW: urlParameters += 'snowfall';
                 case SHOWERS: urlParameters += 'showers';
@@ -44,13 +44,13 @@ class WeatherUtils
             {
                 switch(parameter)
                 {
-                    case TEMPERATURE: requestMap.set('temperature', jsonData.current.temperature);
+                    case TEMPERATURE: requestMap.set('temperature', jsonData.current.temperature_2m);
                     case RAIN: requestMap.set('rain', jsonData.current.rain);
                     case SNOW: requestMap.set('snowfall', jsonData.current.snowfall);
-                    case SHOWERS: requestMap.set('snow', jsonData.current.snowfall);
-                    case WIND_SPEED: requestMap.set('wind_speed', jsonData.current.snowfall);
-                    case VISIBILITY: requestMap.set('visibility', jsonData.current.snowfall);
-                    case CLOUD_COVER: requestMap.set('cloud_cover', jsonData.current.snowfall);
+                    case SHOWERS: requestMap.set('showers', jsonData.current.showers);
+                    case WIND_SPEED: requestMap.set('wind_speed', jsonData.current.wind_speed_10m);
+                    case VISIBILITY: requestMap.set('visibility', jsonData.current.visibility);
+                    case CLOUD_COVER: requestMap.set('cloud_cover', jsonData.current.cloud_cover);
                 }
             }
             trace(requestMap);
