@@ -29,7 +29,7 @@ enum CurrentWeather
 
 class WeatherUtils
 {
-    public static function fetch(latitude:Float, longitude:Float, requestParameters:Array<WeatherParameters>):Map<String, Dynamic>
+    public static function fetch(latitude:Float, longitude:Float, requestParameters:Array<WeatherParameters>, onComplete:(data:Map<String, Dynamic>)->Void)
     {
         var apiUrl:String = 'https://api.open-meteo.com/v1/forecast?latitude=$latitude&longitude=$longitude&current=';
         var urlParameters:String = '';
@@ -69,14 +69,13 @@ class WeatherUtils
                 }
             }
             trace(requestMap);
-            return requestMap;
+            onComplete(requestMap);
         }
         http.onError = function(error)
         {
             trace('Request error: $error');
         }
         http.request(false);
-        return null;
     }
 
     public static function weatherCodeToString(code:Int):CurrentWeather
