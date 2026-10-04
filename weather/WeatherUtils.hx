@@ -29,7 +29,7 @@ class WeatherUtils
                 case SNOW: urlParameters += 'snowfall';
                 case SHOWERS: urlParameters += 'showers';
                 case WIND_SPEED: urlParameters += 'wind_speed_10m';
-                case VISIBILITY: urlParameters += 'visiblity';
+                case VISIBILITY: urlParameters += 'visibility';
                 case CLOUD_COVER: urlParameters += 'cloud_cover';
             }
             if(num != requestParameters.length-1) urlParameters += ',';
