@@ -7,12 +7,16 @@ enum WeatherParameters
 {
     TEMPERATURE;
     RAIN;
+    SHOWERS;
     SNOW;
+    WIND_SPEED;
+    VISIBILITY;
+    CLOUD_COVER;
 }
 
 class WeatherUtils
 {
-    public static function fetch(latitude:Float, longitude:Float, requestParameters:Array<WeatherParameters>)
+    public static function fetch(latitude:Float, longitude:Float, requestParameters:Array<WeatherParameters>):Map<String, Dynamic>
     {
         var apiUrl:String = 'https://api.open-meteo.com/v1/forecast?latitude=$latitude&longitude=$longitude&current=';
         var urlParameters:String = '';
@@ -23,6 +27,10 @@ class WeatherUtils
                 case TEMPERATURE: urlParameters += 'temperature';
                 case RAIN: urlParameters += 'rain';
                 case SNOW: urlParameters += 'snowfall';
+                case SHOWERS: urlParameters += 'showers';
+                case WIND_SPEED: urlParameters += 'wind_speed_10m';
+                case VISIBILITY: urlParameters += 'visiblity';
+                case CLOUD_COVER: urlParameters += 'cloud_cover';
             }
             if(num != requestParameters.length-1) urlParameters += ',';
         }
@@ -39,14 +47,20 @@ class WeatherUtils
                     case TEMPERATURE: requestMap.set('temperature', jsonData.current.temperature);
                     case RAIN: requestMap.set('rain', jsonData.current.rain);
                     case SNOW: requestMap.set('snowfall', jsonData.current.snowfall);
+                    case SHOWERS: requestMap.set('snow', jsonData.current.snowfall);
+                    case WIND_SPEED: requestMap.set('wind_speed', jsonData.current.snowfall);
+                    case VISIBILITY: requestMap.set('visibility', jsonData.current.snowfall);
+                    case CLOUD_COVER: requestMap.set('cloud_cover', jsonData.current.snowfall);
                 }
             }
             trace(requestMap);
+            return requestMap;
         }
         http.onError = function(error)
         {
             trace('Request error: $error');
         }
         http.request(false);
+        return null;
     }
 }
