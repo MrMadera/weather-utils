@@ -6,6 +6,8 @@ import haxe.Http;
 enum WeatherParameters
 {
     TEMPERATURE;
+    RAIN;
+    SNOW;
 }
 
 class WeatherUtils
@@ -19,6 +21,8 @@ class WeatherUtils
             switch(parameter)
             {
                 case TEMPERATURE: urlParameters += 'temperature';
+                case RAIN: urlParameters += 'rain';
+                case SNOW: urlParameters += 'snowfall';
             }
             if(num != requestParameters.length-1) urlParameters += ',';
         }
@@ -33,6 +37,8 @@ class WeatherUtils
                 switch(parameter)
                 {
                     case TEMPERATURE: requestMap.set('temperature', jsonData.current.temperature);
+                    case RAIN: requestMap.set('rain', jsonData.current.rain);
+                    case SNOW: requestMap.set('snowfall', jsonData.current.snowfall);
                 }
             }
             trace(requestMap);
